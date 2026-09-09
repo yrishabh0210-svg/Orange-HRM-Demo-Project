@@ -1,6 +1,6 @@
  import { test, expect } from "@playwright/test";
 import { LoginPage } from "../Pages/LoginPage";
-import { testData } from "../testData";
+import { testData } from "../Utils/testData";
 
 test("OrangeHRM Login and Dashboard Test", async ({ page }) => {
 

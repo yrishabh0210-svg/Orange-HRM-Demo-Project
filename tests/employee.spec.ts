@@ -2,6 +2,7 @@ import { test } from "@playwright/test";
 import { LoginPage } from "../Pages/LoginPage";
 import { PIMPage } from "../Pages/PIMPage";
 import { AddEmployeePage } from "../Pages/EmployeePage";
+import { testData } from "../Utils/testData";
 
 test("OrangeHRM Add Employee Test", async ({ page }) => {
 
@@ -10,7 +11,7 @@ test("OrangeHRM Add Employee Test", async ({ page }) => {
 
     const loginPage = new LoginPage(page);
 
-    await loginPage.login("Admin","admin123");
+    await loginPage.login(testData.login.username,testData.login.password);
 
     // PIM
     const pimPage = new PIMPage(page);
@@ -19,12 +20,11 @@ test("OrangeHRM Add Employee Test", async ({ page }) => {
     await pimPage.clickAddEmployee();
 
     // Add Employee
-    const addEmployeePage = new AddEmployeePage(page);
+    const employeePage = new AddEmployeePage(page);
 
-    await addEmployeePage.enterEmployeeDetails("Rishabh","Yadav", "Automation");
+    await employeePage.enterEmployeeDetails(testData.employee.firstName,testData.employee.middleName,testData.employee.lastName);
 
-    await addEmployeePage.clickSave();
+    await employeePage.clickSave();
 
-    // Verify
-    await addEmployeePage.verifyEmployeeCreated();
+    await employeePage.verifyEmployeeCreated();
 });
