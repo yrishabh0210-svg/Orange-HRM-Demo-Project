@@ -12,7 +12,7 @@ export const testData = {
     },
 
     leave: {
-        leaveType: "CAN - Personal",
+        leaveType: "US - Bereavement",
         fromDate: "2026-09-10",
         toDate: "2026-09-11",
         comments: "Leave application for personal work"
