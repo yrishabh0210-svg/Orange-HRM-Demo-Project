@@ -37,11 +37,21 @@ export class LeavePage {
         await this.applyLeave.click();
     }
 
-    async selectLeaveType(leaveType: string): Promise<void> {
-        await this.leaveType.click();
+    // async selectLeaveType(leaveType: string): Promise<void> {
+    //     await this.leaveType.click();
 
-        await this.page.getByText(leaveType, { exact: true }).click();
-    }
+    //     await this.page.getByText(leaveType, { exact: true }).click();
+    // }
+async selectLeaveType(leaveType: string): Promise<void> {
+
+    await this.page.locator(".oxd-form-loader").waitFor({state: "hidden",timeout: 10000});
+    
+    await this.leaveType.waitFor({state: "visible",timeout: 10000 });
+
+    await this.leaveType.click();
+
+    await this.page.getByText(leaveType, { exact: true }).click();
+}
 
     async enterFromDate(date: string): Promise<void> {
         await this.fromDate.fill(date);
